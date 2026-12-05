@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>أسرة دهاليز | Beyond The Unknown (2026 - 2027)</title>
+    
+    <!-- استدعاء خط Cairo العصري والخفيف من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS للتنسيق السريع والمتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        en: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        dahaleez: {
+                            bg: '#09090D',        // أسود عميق للخلفية
+                            card: '#13131B',      // رمادي داكن مزرق للبطاقات
+                            surface: '#1B1B26',   // طبقة مرتفعة
+                            gold: '#D4AF37',      // ذهبي ملكي
+                            goldLight: '#F4D06F', // ذهبي فاتح للتوهج
+                            purple: '#7C3AED',    // بنفسجي حيوي
+                            purpleDark: '#4C1D95' // بنفسجي عميق
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تحسينات الأداء والتمرير على الموبايل */
+        body {
+            background-color: #09090D;
+            color: #F3F4F6;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* إخفاء شريط التمرير الأفقي للشهور مع إبقاء التمرير باللمس سلساً */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* تأثير التوهج الخفيف المستمد من الثيم البنفسجي والذهبي (GPU Accelerated) */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.22) 0%, rgba(212, 175, 55, 0.08) 45%, rgba(9, 9, 13, 0) 75%);
+        }
+
+        /* تدرج نصي ذهبي أنيق */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F4D06F 0%, #D4AF37 50%, #B48A1E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* حدود متدرجة ناعمة للبطاقات المميزة */
+        .border-luxe {
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+        }
+
+        /* أنيميشن ناعم لظهور العناصر عند التبديل */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* حركة Accordion سلسة بدون استهلاك موارد */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.28s ease-out;
+        }
+        .accordion-content.open {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-dahaleez-purple selection:text-white pb-20 md:pb-6">
+
+    <!-- =====================================================================
+         شريط التنقل العلوي الخفيف (Sticky Header)
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-[#09090D]/85 border-b border-white/5">
+        <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-dahaleez-purple to-dahaleez-purpleDark flex items-center justify-center border border-dahaleez-gold/40">
+                    <span class="text-dahaleez-gold font-black text-sm">د</span>
+                </div>
+                <span class="font-bold text-base tracking-wide text-white">أسرة <span class="text-dahaleez-gold">دهاليز</span></span>
+            </a>
+
+            <!-- روابط سريعة للشاشات المتوسطة والكبيرة -->
+            <nav class="hidden sm:flex items-center gap-5 text-sm font-semibold text-gray-300">
+                <a href="#about" class="hover:text-dahaleez-gold transition-colors">من نحن</a>
+                <a href="#identity" class="hover:text-dahaleez-gold transition-colors">الهوية البصرية</a>
+                <a href="#plan" class="hover:text-dahaleez-gold transition-colors">المخطط الزمني</a>
+                <a href="#footer" class="hover:text-dahaleez-gold transition-colors">تواصل معنا</a>
+            </nav>
+
+            <!-- شارة العام الجامعي -->
+            <span class="text-[11px] font-en font-bold px-2.5 py-1 rounded-full bg-dahaleez-surface text-dahaleez-goldLight border border-dahaleez-gold/30">
+                2026 / 2027
+            </span>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         1. الواجهة الرئيسية (Hero Section)
+         ===================================================================== -->
+    <section id="hero" class="relative ambient-glow pt-8 pb-12 px-4 overflow-hidden">
+        <div class="max-w-2xl mx-auto text-center flex flex-col items-center">
+            
+            <!-- إطار الشعار (Logo Container - جاهز لاستبدال صورة اللوجو الحقيقية) -->
+            <div id="logo-wrapper" class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-dahaleez-card border-2 border-dahaleez-gold/40 shadow-[0_0_35px_rgba(124,58,237,0.28)] flex items-center justify-center p-3 mb-6 transition-transform duration-300 active:scale-95">
+                <!-- أيقونة مؤقتة تجمع بين المتاهة والدماغ إلى حين وضع صورة اللوجو -->
+                <div id="logo-placeholder" class="flex flex-col items-center justify-center text-center">
+                    <svg class="w-20 h-20 text-dahaleez-gold mb-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- إطار متاهة دائري -->
+                        <path d="M32 6C17.64 6 6 17.64 6 32s11.64 26 26 26 26-11.64 26-26" stroke="#7C3AED"/>
+                        <path d="M32 13c-10.49 0-19 8.51-19 19s8.51 19 19 19c8.5 0 15.69-5.58 18.12-13.28" stroke="#D4AF37"/>
+                        <!-- مسارات داخلية تشبه تلافيف الدماغ والمتاهة -->
+                        <path d="M26 24c0-3.31 2.69-6 6-6s6 2.69 6 6c0 2.2-1.2 4.1-3 5.1V34h-6v-4.9c-1.8-1-3-2.9-3-5.1z" stroke="#F4D06F"/>
+                        <path d="M24 38h16M28 43h8" stroke="#7C3AED"/>
+                    </svg>
+                    <span class="text-[10px] text-gray-400 font-semibold">مساحة الشعار (Logo)</span>
+                </div>
+                <!-- عنصر الصورة الفعلي (يظهر تلقائياً عند إضافة رابط اللوجو في البيانات) -->
+                <img id="hero-logo-img" src="" alt="شعار أسرة دهاليز" class="hidden w-full h-full object-contain rounded-2xl">
+            </div>
+
+            <!-- الانتماء الأكاديمي -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dahaleez-purpleDark/40 border border-dahaleez-purple/40 text-purple-200 text-xs sm:text-sm font-semibold mb-3">
+                <span>قسم علم النفس • كلية الآداب • جامعة الإسكندرية</span>
+            </div>
+
+            <!-- اسم الأسرة -->
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white mb-2">
+                أسرة <span class="text-gold-gradient">دهاليز</span>
+            </h1>
+
+            <!-- الشعار اللفظي المعتمد -->
+            <p class="font-en text-lg sm:text-2xl font-bold tracking-widest uppercase text-dahaleez-goldLight/90 mb-6">
+                "Beyond The Unknown"
+            </p>
+
+            <!-- أزرار التنقل السريع المريحة للمس -->
+            <div class="w-full max-w-sm grid grid-cols-2 gap-3">
+                <a href="#plan" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-dahaleez-purple to-dahaleez-purpleDark text-white font-bold text-sm shadow-lg shadow-dahaleez-purple/25 border border-purple-400/20 active:scale-95 transition-transform flex items-center justify-center gap-2">
+                    <span>استكشف الخطة</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </a>
+                <a href="#identity" class="py-3.5 px-4 rounded-2xl bg-dahaleez-surface text-dahaleez-gold font-bold text-sm border border-dahaleez-gold/30 active:scale-95 transition-transform flex items-center justify-center gap-2">
+                    <span>الهوية البصرية</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-3xl mx-auto px-4 space-y-12">
+
+        <!-- =====================================================================
+             2. قسم من نحن (النبذة، الأهداف، أعضاء الفريق)
+             ===================================================================== -->
+        <section id="about" class="space-y-6 pt-2">
+            <!-- عنوان القسم -->
+            <div class="flex items-center gap-3">
+                <span class="w-1.5 h-7 rounded-full bg-gradient-to-b from-dahaleez-gold to-dahaleez-purple"></span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white">عن أسرة <span class="text-dahaleez-gold">دهاليز</span></h2>
+            </div>
+
+            <!-- بطاقة النبذة المختصرة -->
+            <div class="bg-dahaleez-card border-luxe rounded-2xl p-5">
+                <h3 class="text-sm font-bold text-dahaleez-gold mb-2 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-dahaleez-purple"></span>
+                    من نحن؟
+                </h3>
+                <p id="about-description" class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                    <!-- يتم تعبئتها تلقائياً من كائن البيانات -->
+                </p>
+            </div>
+
+            <!-- الأهداف -->
+            <div class="space-y-3">
+                <h3 class="text-base font-bold text-gray-200 px-1">أهدافنا للعام الجامعي 2026 / 2027</h3>
+                <div id="goals-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- يتم تعبئة الأهداف ديناميكياً -->
+                </div>
+            </div>
+
+            <!-- أعضاء الفريق (بدون تقسيم لجان) -->
+            <div class="space-y-3 pt-2">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="text-base font-bold text-gray-200">فريق عمل الأسرة</h3>
+                    <span class="text-xs text-gray-400">القيادة والتنظيم</span>
+                </div>
+                <div id="team-container" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <!-- يتم تعبئة أعضاء الفريق ديناميكياً -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. قسم الهوية البصرية (Hoodie & ID Front/Back Switcher)
+             ===================================================================== -->
+        <section id="identity" class="space-y-5 pt-2">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="w-1.5 h-7 rounded-full bg-gradient-to-b from-dahaleez-purple to-dahaleez-gold"></span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">الهوية البصرية</h2>
+                </div>
+                <span class="text-xs text-dahaleez-goldLight bg-dahaleez-surface px-2.5 py-1 rounded-lg border border-white/5">اضغط للتقليب</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                
+                <!-- بطاقة الهودي (Hoodie Front & Back) -->
+                <div class="bg-dahaleez-card border-luxe rounded-2xl p-4 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h3 class="font-bold text-white text-base">الهودي الرسمي (Hoodie)</h3>
+                            <p class="text-xs text-gray-400">تصميم الأسود والبنفسجي والذهبي</p>
+                        </div>
+                        <!-- أزرار التبديل السريع بين الأمام والخلف -->
+                        <div class="inline-flex rounded-xl bg-dahaleez-bg p-1 border border-white/10">
+                            <button type="button" onclick="toggleMerchView('hoodie', 'front')" id="btn-hoodie-front" class="px-3 py-1 rounded-lg text-xs font-bold bg-dahaleez-purple text-white transition-colors">
+                                الأمام
+                            </button>
+                            <button type="button" onclick="toggleMerchView('hoodie', 'back')" id="btn-hoodie-back" class="px-3 py-1 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition-colors">
+                                الخلف
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- مساحة عرض صورة الهودي -->
+                    <div class="relative aspect-[4/4] w-full rounded-xl bg-dahaleez-bg border border-dashed border-dahaleez-gold/30 flex items-center justify-center overflow-hidden p-4">
+                        <div id="hoodie-display" class="w-full h-full flex flex-col items-center justify-center text-center animate-fade-up">
+                            <!-- يتم تحديث المحتوى بواسطة JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة الـ ID (ID Card Front & Back) -->
+                <div class="bg-dahaleez-card border-luxe rounded-2xl p-4 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h3 class="font-bold text-white text-base">بطاقة العضوية (ID Card)</h3>
+                            <p class="text-xs text-gray-400">الهوية التعريفية لأعضاء الأسرة</p>
+                        </div>
+                        <!-- أزرار التبديل السريع بين الأمام والخلف -->
+                        <div class="inline-flex rounded-xl bg-dahaleez-bg p-1 border border-white/10">
+                            <button type="button" onclick="toggleMerchView('id', 'front')" id="btn-id-front" class="px-3 py-1 rounded-lg text-xs font-bold bg-dahaleez-gold text-dahaleez-bg transition-colors">
+                                الأمام
+                            </button>
+                            <button type="button" onclick="toggleMerchView('id', 'back')" id="btn-id-back" class="px-3 py-1 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition-colors">
+                                الخلف
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- مساحة عرض صورة الـ ID -->
+                    <div class="relative aspect-[4/4] w-full rounded-xl bg-dahaleez-bg border border-dashed border-dahaleez-purple/40 flex items-center justify-center overflow-hidden p-4">
+                        <div id="id-display" class="w-full h-full flex flex-col items-center justify-center text-center animate-fade-up">
+                            <!-- يتم تحديث المحتوى بواسطة JS -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. قسم المخطط الزمني للخطة بالشهور (Interactive Monthly Plan)
+             ===================================================================== -->
+        <section id="plan" class="space-y-4 pt-2">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="w-1.5 h-7 rounded-full bg-gradient-to-b from-dahaleez-gold to-dahaleez-purple"></span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">المخطط الزمني للأنشطة</h2>
+                        <p class="text-xs text-gray-400">اختر الشهر لاستعراض الفعاليات والتفاصيل</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط الشهور الأفقي القابل للتمرير باللمس (Horizontal Scrollable Pills) -->
+            <div id="months-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-2 -mx-4 px-4 sm:mx-0 sm:px-0">
+                <!-- يتم توليد أزرار الشهور تلقائياً من البيانات -->
+            </div>
+
+            <!-- حاوية الفعاليات للشهر المختار -->
+            <div id="events-container" class="space-y-3 min-h-[220px]">
+                <!-- يتم توليد بطاقات الفعاليات القابلة للطي تلقائياً -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         5. التذييل (Footer & QR Codes)
+         ===================================================================== -->
+    <footer id="footer" class="mt-14 border-t border-white/10 bg-[#060609] pt-10 pb-8 px-4">
+        <div class="max-w-3xl mx-auto flex flex-col items-center text-center space-y-6">
+            
+            <div>
+                <h3 class="text-base font-bold text-white mb-1">تابع رحلتنا <span class="text-dahaleez-gold">Beyond The Unknown</span></h3>
+                <p class="text-xs text-gray-400">امسح الرمز أو اضغط للوصول المباشر لمنصاتنا الرسمية</p>
+            </div>
+
+            <!-- بطاقات QR Code لإنستغرام وفيسبوك -->
+            <div class="grid grid-cols-2 gap-4 w-full max-w-sm">
+                <!-- QR Instagram -->
+                <a id="qr-insta-link" href="https://www.instagram.com/dahaleez_family?gwpx=MTM3NThsZTRpaHp0cw%3D%3D" target="_blank" rel="noopener noreferrer" class="group bg-dahaleez-card border border-white/10 hover:border-dahaleez-purple/60 rounded-2xl p-3.5 flex flex-col items-center transition-all active:scale-95">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-white p-2 flex items-center justify-center mb-2.5 overflow-hidden">
+                        <img id="qr-insta-img" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fwww.instagram.com%2Fdahaleez_family%3Fgwpx%3DMTM3NThsZTRpaHp0cw%253D%253D" alt="Instagram QR Code" class="w-full h-full object-contain">
+                    </div>
+                    <span class="text-xs font-bold text-white group-hover:text-dahaleez-gold transition-colors">Instagram</span>
+                    <span class="text-[10px] text-gray-400 mt-0.5">صفحة الأسرة</span>
+                </a>
+
+                <!-- QR Facebook -->
+                <a id="qr-fb-link" href="https://www.facebook.com/profile.php?id=61597034467884&sk=followers" target="_blank" rel="noopener noreferrer" class="group bg-dahaleez-card border border-white/10 hover:border-dahaleez-gold/60 rounded-2xl p-3.5 flex flex-col items-center transition-all active:scale-95">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-white p-2 flex items-center justify-center mb-2.5 overflow-hidden">
+                        <img id="qr-fb-img" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61597034467884%26sk%3Dfollowers" alt="Facebook QR Code" class="w-full h-full object-contain">
+                    </div>
+                    <span class="text-xs font-bold text-white group-hover:text-dahaleez-gold transition-colors">Facebook</span>
+                    <span class="text-[10px] text-gray-400 mt-0.5">الصفحة الرسمية</span>
+                </a>
+            </div>
+
+            <!-- نص الحقوق المعتمد حرفياً -->
+            <div class="w-full pt-6 border-t border-white/5">
+                <p class="text-xs sm:text-sm text-gray-300 font-semibold leading-relaxed">
+                    موقع أسرة دهاليز للعام الجامعي 2026/2027 - الحقوق محفوظة للمطور <span class="text-dahaleez-gold">عبدالرحمن صلاح</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- شريط تنقل سفلي ثابت للموبايل لسهولة الوصول بيد واحدة -->
+    <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[#09090D]/95 backdrop-blur-md border-t border-white/10 px-2 py-2 flex justify-around items-center">
+        <a href="#hero" class="flex flex-col items-center gap-1 text-gray-400 hover:text-dahaleez-gold active:text-dahaleez-gold px-3 py-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span class="text-[10px] font-bold">الرئيسية</span>
+        </a>
+        <a href="#about" class="flex flex-col items-center gap-1 text-gray-400 hover:text-dahaleez-gold active:text-dahaleez-gold px-3 py-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span class="text-[10px] font-bold">عن الأسرة</span>
+        </a>
+        <a href="#identity" class="flex flex-col items-center gap-1 text-gray-400 hover:text-dahaleez-gold active:text-dahaleez-gold px-3 py-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
+            <span class="text-[10px] font-bold">الهوية</span>
+        </a>
+        <a href="#plan" class="flex flex-col items-center gap-1 text-dahaleez-gold px-3 py-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span class="text-[10px] font-bold">المخطط</span>
+        </a>
+    </nav>
+
+    <!-- =====================================================================
+         ملف البيانات والمنطق البرمجي (سهل التعديل والتحديث)
+         ===================================================================== -->
+    <script>
+        /**
+         * كائن البيانات الرئيسي لأسرة دهاليز (2026 / 2027)
+         * يمكنك تعديل النصوص، الروابط، الصور، والأحداث من هنا مباشرة.
+         */
+        const DAHALEEZ_DATA = {
+            // 1. الروابط والصور الأساسية (اتركها فارغة لعرض التصميم المؤقت الأنيق)
+            assets: {
+                logoUrl: "", // ضع رابط صورة اللوجو هنا عند توفرها
+                hoodieFrontImg: "", // رابط صورة الهودي من الأمام
+                hoodieBackImg: "",  // رابط صورة الهودي من الخلف
+                idFrontImg: "",     // رابط صورة الـ ID من الأمام
+                idBackImg: "",      // رابط صورة الـ ID من الخلف
+                instagramUrl: "https://www.instagram.com/dahaleez_family?gwpx=MTM3NThsZTRpaHp0cw%3D%3D",
+                instagramQrImg: "", // ضع رابط صورة QR إنستغرام المخصصة أو اتركها ليتم توليدها تلقائياً
+                facebookUrl: "https://www.facebook.com/profile.php?id=61597034467884&sk=followers",
+                facebookQrImg: ""   // ضع رابط صورة QR فيسبوك المخصصة أو اتركها ليتم توليدها تلقائياً
+            },
+
+            // 2. التعريف بالأسرة (النبذة والأهداف)
+            about: {
+                description: "أسرة طلابية علمية وثقافية رائدة في قسم علم النفس بكلية الآداب جامعة الإسكندرية، نسعى لاستكشاف أعماق النفس البشرية والوصول إلى ما وراء المجهول (Beyond The Unknown) من خلال دمج الدراسة الأكاديمية بالتطبيق العملي والأنشطة الطلابية الهادفة.",
+                goals: [
+                    {
+                        title: "الربط بين النظرية والتطبيق",
+                        desc: "تقديم ورش عمل ومحاكاة عملية تقرّب مفاهيم علم النفس من الواقع المهني."
+                    },
+                    {
+                        title: "تطوير المهارات البحثية",
+                        desc: "تأهيل طلاب القسم على أسس البحث العلمي والاطلاع على أحدث المدارس النفسية."
+                    },
+                    {
+                        title: "بناء مجتمع طلابي داعم",
+                        desc: "خلق بيئة تفاعلية تجمع طلاب مختلف الفرق الدراسية لتبادل الخبرات."
+                    },
+                    {
+                        title: "التوعية بالصحة النفسية",
+                        desc: "نشر الوعي النفسي الصحيح داخل الحرم الجامعي ومكافحة المفاهيم المغلوطة."
+                    }
+                ]
+            },
+
+            // 3. أعضاء الفريق (بدون لجان - بيانات تجريبية قابلة للتعديل)
+            team: [
+                { name: "اسم الرائد / المشرف", role: "رائد الأسرة", badge: "إشراف أكاديمي" },
+                { name: "اسم الأخ الأكبر", role: "الأخ الأكبر للأسرة", badge: "القيادة" },
+                { name: "اسم الأخت الكبرى", role: "الأخت الكبرى للأسرة", badge: "القيادة" },
+                { name: "اسم العضو الرابع", role: "منسق الأنشطة", badge: "تنظيم" },
+                { name: "اسم العضو الخامس", role: "مسؤول المحتوى", badge: "محتوى" },
+                { name: "عبدالرحمن صلاح", role: "التطوير التقني والهوية", badge: "تقني" }
+            ],
+
+            // 4. المخطط الزمني بالشهور (بيانات تجريبية منظمة جاهزة لاستبدالها بمخططك)
+            monthlyPlan: [
+                {
+                    id: "oct",
+                    month: "أكتوبر 2026",
+                    events: [
+                        {
+                            title: "اليوم التعريفي (Welcome Day - Beyond The Unknown)",
+                            category: "فعالية افتتاحية",
+                            goal: "استقبال الطلاب الجدد وتعريفهم بأقسام الكلية ورؤية أسرة دهاليز.",
+                            target: "طلاب الفرقة الأولى وجميع طلاب قسم علم النفس.",
+                            execution: "جناح تعريفي تفاعلي، ألعاب نفسية بسيطة، وتوزيع كتيبات إرشادية."
+                        },
+                        {
+                            title: "ورشة: كيف تدرس علم النفس بذكاء؟",
+                            category: "تطوير أكاديمي",
+                            goal: "مساعدة الطلاب على فهم طبيعة المواد النفسية وطرق التلخيص والبحث.",
+                            target: "طلاب الفرقتين الأولى والثانية.",
+                            execution: "جلسة حوارية بمشاركة طلاب متفوقين من الفرق العليا."
+                        }
+                    ]
+                },
+                {
+                    id: "nov",
+                    month: "نوفمبر 2026",
+                    events: [
+                        {
+                            title: "ندوة: مدخل إلى علم النفس الإكلينيكي",
+                            category: "ندوة علمية",
+                            goal: "التعريف بمسارات العمل الإكلينيكي والفرق بين الأخصائي والطبيب النفسي.",
+                            target: "جميع طلاب القسم.",
+                            execution: "استضافة أحد أساتذة القسم المتخصصين مع فتح باب النقاش المفتوح."
+                        }
+                    ]
+                },
+                {
+                    id: "dec",
+                    month: "ديسمبر 2026",
+                    events: [
+                        {
+                            title: "حملة: إدارة ضغوط الامتحانات",
+                            category: "توعية نفسية",
+                            goal: "تقديم تقنيات عملية للتحكم في قلق الاختبارات وتحسين التركيز.",
+                            target: "طلاب الكلية قبل امتحانات الفصل الدراسي الأول.",
+                            execution: "محتوى رقمي مكثف وجلسة استرخاء وتوجيه عملي."
+                        }
+                    ]
+                },
+                {
+                    id: "feb",
+                    month: "فبراير 2027",
+                    events: [
+                        {
+                            title: "ملتقى دهاليز السينمائي (تحليل نفسي للأفلام)",
+                            category: "ثقافي تفاعلي",
+                            goal: "تنمية مهارة الملاحظة والتحليل النفسي للشخصيات من خلال السينما.",
+                            target: "أعضاء الأسرة وطلاب القسم.",
+                            execution: "عرض مشاهد مختارة ومناقشة الدوافع النفسية للشخصيات."
+                        }
+                    ]
+                },
+                {
+                    id: "mar",
+                    month: "مارس 2027",
+                    events: [
+                        {
+                            title: "ورشة مهارات المقابلة الإكلينيكية",
+                            category: "تدريب عملي",
+                            goal: "تدريب الطلاب على أسس بناء الألفة وطرح الأسئلة في المقابلة الأولية.",
+                            target: "طلاب الفرقتين الثالثة والرابعة.",
+                            execution: "تدريب عملي بنظام لعب الأدوار (Role Play) في مجموعات صغيرة."
+                        }
+                    ]
+                },
+                {
+                    id: "apr",
+                    month: "أبريل 2027",
+                    events: [
+                        {
+                            title: "مسابقة دهاليز المعرفية",
+                            category: "تنافسي ثقافي",
+                            goal: "تحفيز الطلاب على القراءة في تاريخ علم النفس والمدارس الحديثة.",
+                            target: "فرق طلابية من مختلف السنوات الدراسية.",
+                            execution: "مسابقة بنظام الجولات التفاعلية وتوزيع جوائز رمزية."
+                        }
+                    ]
+                },
+                {
+                    id: "may",
+                    month: "مايو 2027",
+                    events: [
+                        {
+                            title: "ختام الموسم وتكريم المتميزين",
+                            category: "فعالية ختامية",
+                            goal: "استعراض إنجازات العام وتكريم فريق العمل والطلاب الأكثر تفاعلاً.",
+                            target: "جميع أعضاء أسرة دهاليز.",
+                            execution: "حفل ختامي مصغر وتوثيق ذكريات العام الجامعي 2026/2027."
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // =====================================================================
+        // وظائف عرض المحتوى والتفاعل الخفيف
+        // =====================================================================
+
+        // 1. تهيئة الشعار والروابط والـ QR
+        function initAssets() {
+            const { assets } = DAHALEEZ_DATA;
+            
+            // الشعار
+            if (assets.logoUrl) {
+                const img = document.getElementById('hero-logo-img');
+                const placeholder = document.getElementById('logo-placeholder');
+                img.src = assets.logoUrl;
+                img.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            }
+
+            // روابط التواصل والـ QR
+            const instaLink = document.getElementById('qr-insta-link');
+            const instaImg = document.getElementById('qr-insta-img');
+            instaLink.href = assets.instagramUrl;
+            instaImg.src = assets.instagramQrImg || `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(assets.instagramUrl)}`;
+
+            const fbLink = document.getElementById('qr-fb-link');
+            const fbImg = document.getElementById('qr-fb-img');
+            fbLink.href = assets.facebookUrl;
+            fbImg.src = assets.facebookQrImg || `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(assets.facebookUrl)}`;
+        }
+
+        // 2. عرض قسم "من نحن" والأهداف والفريق
+        function renderAboutSection() {
+            document.getElementById('about-description').textContent = DAHALEEZ_DATA.about.description;
+
+            // الأهداف
+            const goalsContainer = document.getElementById('goals-container');
+            goalsContainer.innerHTML = DAHALEEZ_DATA.about.goals.map((goal, idx) => `
+                <div class="bg-dahaleez-card/90 border border-white/5 rounded-2xl p-4 flex items-start gap-3">
+                    <div class="w-7 h-7 rounded-xl bg-dahaleez-purple/20 border border-dahaleez-purple/40 text-dahaleez-gold font-en font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        0${idx + 1}
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-sm mb-1">${goal.title}</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">${goal.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // أعضاء الفريق
+            const teamContainer = document.getElementById('team-container');
+            teamContainer.innerHTML = DAHALEEZ_DATA.team.map(member => `
+                <div class="bg-dahaleez-card border border-white/5 rounded-2xl p-3.5 text-center flex flex-col items-center justify-center">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-dahaleez-purple/30 to-dahaleez-gold/20 border border-dahaleez-gold/30 flex items-center justify-center text-dahaleez-gold font-bold text-sm mb-2">
+                        ${member.name.charAt(0)}
+                    </div>
+                    <h4 class="font-bold text-white text-xs sm:text-sm line-clamp-1">${member.name}</h4>
+                    <p class="text-[11px] text-dahaleez-goldLight mt-0.5">${member.role}</p>
+                </div>
+            `).join('');
+        }
+
+        // 3. التبديل التفاعلي للهوية البصرية (Hoodie & ID Front/Back)
+        function toggleMerchView(type, side) {
+            const { assets } = DAHALEEZ_DATA;
+            
+            if (type === 'hoodie') {
+                const btnFront = document.getElementById('btn-hoodie-front');
+                const btnBack = document.getElementById('btn-hoodie-back');
+                const display = document.getElementById('hoodie-display');
+
+                if (side === 'front') {
+                    btnFront.className = "px-3 py-1 rounded-lg text-xs font-bold bg-dahaleez-purple text-white transition-colors";
+                    btnBack.className = "px-3 py-1 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition-colors";
+                    
+                    display.innerHTML = assets.hoodieFrontImg 
+                        ? `<img src="${assets.hoodieFrontImg}" alt="Hoodie Front" class="w-full h-full object-contain rounded-lg">`
+                        : `<svg class="w-24 h-24 text-dahaleez-purple mb-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                             <path d="M22 14l-12 8 4 12 6-3v21h24V31l6 3 4-12-12-8c-2 4-6 6-10 6s-8-2-10-6z" fill="#13131B" stroke="#7C3AED"/>
+                             <circle cx="38" cy="27" r="3" stroke="#D4AF37"/>
+                           </svg>
+                           <span class="text-xs font-bold text-white">واجهة الهودي (Front)</span>
+                           <span class="text-[11px] text-gray-400 mt-1">شعار دهاليز على الصدر</span>`;
+                } else {
+                    btnBack.className = "px-3 py-1 rounded-lg text-xs font-bold bg-dahaleez-purple text-white transition-colors";
+                    btnFront.className = "px-3 py-1 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition-colors";
+
+                    display.innerHTML = assets.hoodieBackImg 
+                        ? `<img src="${assets.hoodieBackImg}" alt="Hoodie Back" class="w-full h-full object-contain rounded-lg">`
+                        : `<svg class="w-24 h-24 text-dahaleez-gold mb-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                             <path d="M22 14l-12 8 4 12 6-3v21h24V31l6 3 4-12-12-8H22z" fill="#13131B" stroke="#D4AF37"/>
+                             <path d="M25 14c0-4 3-6 7-6s7 2 7 6" stroke="#7C3AED"/>
+                             <text x="32" y="34" text-anchor="middle" fill="#D4AF37" font-size="6" font-family="sans-serif">BEYOND</text>
+                           </svg>
+                           <span class="text-xs font-bold text-white">ظهر الهودي (Back)</span>
+                           <span class="text-[11px] text-gray-400 mt-1">التصميم الكامل + Beyond The Unknown</span>`;
+                }
+                // إعادة تشغيل أنيميشن الظهور الخفيف
+                display.classList.remove('animate-fade-up');
+                void display.offsetWidth;
+                display.classList.add('animate-fade-up');
+            }
+
+            if (type === 'id') {
+                const btnFront = document.getElementById('btn-id-front');
+                const btnBack = document.getElementById('btn-id-back');
+                const display = document.getElementById('id-display');
+
+                if (side === 'front') {
+                    btnFront.className = "px-3 py-1 rounded-lg text-xs font-bold bg-dahaleez-gold text-dahaleez-bg transition-colors";
+                    btnBack.className = "px-3 py-1 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition-colors";
+
+                    display.innerHTML = assets.idFrontImg 
+                        ? `<img src="${assets.idFrontImg}" alt="ID Front" class="w-full h-full object-contain rounded-lg">`
+                        : `<div class="w-32 h-44 rounded-xl bg-gradient-to-b from-dahaleez-surface to-dahaleez-bg border border-dahaleez-gold/50 p-3 flex flex-col items-center justify-between shadow-lg">
+                             <span class="text-[9px] font-bold text-dahaleez-gold">أسرة دهاليز</span>
+                             <div class="w-12 h-12 rounded-full bg-dahaleez-purple/30 border border-dahaleez-gold/40"></div>
+                             <div class="w-full space-y-1">
+                               <div class="h-1.5 w-3/4 mx-auto bg-white/30 rounded"></div>
+                               <div class="h-1.5 w-1/2 mx-auto bg-dahaleez-gold/60 rounded"></div>
+                             </div>
+                           </div>
+                           <span class="text-xs font-bold text-white mt-2.5">وجه البطاقة (ID Front)</span>`;
+                } else {
+                    btnBack.className = "px-3 py-1 rounded-lg text-xs font-bold bg-dahaleez-gold text-dahaleez-bg transition-colors";
+                    btnFront.className = "px-3 py-1 rounded-lg text-xs font-bold text-gray-400 hover:text-white transition-colors";
+
+                    display.innerHTML = assets.idBackImg 
+                        ? `<img src="${assets.idBackImg}" alt="ID Back" class="w-full h-full object-contain rounded-lg">`
+                        : `<div class="w-32 h-44 rounded-xl bg-gradient-to-b from-dahaleez-purpleDark/50 to-dahaleez-bg border border-dahaleez-purple/50 p-3 flex flex-col items-center justify-between shadow-lg">
+                             <span class="text-[8px] font-en tracking-wider text-dahaleez-goldLight">BEYOND THE UNKNOWN</span>
+                             <div class="w-14 h-14 rounded-lg border border-dashed border-white/30 flex items-center justify-center text-[8px] text-gray-400">QR / LOGO</div>
+                             <span class="text-[8px] text-gray-400">2026 - 2027</span>
+                           </div>
+                           <span class="text-xs font-bold text-white mt-2.5">خلف البطاقة (ID Back)</span>`;
+                }
+                display.classList.remove('animate-fade-up');
+                void display.offsetWidth;
+                display.classList.add('animate-fade-up');
+            }
+        }
+
+        // 4. بناء المخطط الزمني بالشهور والفعاليات القابلة للطي (Accordion)
+        let activeMonthId = DAHALEEZ_DATA.monthlyPlan[0]?.id || 'oct';
+
+        function renderMonthsTabs() {
+            const tabsContainer = document.getElementById('months-tabs');
+            tabsContainer.innerHTML = DAHALEEZ_DATA.monthlyPlan.map(item => {
+                const isActive = item.id === activeMonthId;
+                return `
+                    <button type="button" 
+                        onclick="selectMonth('${item.id}')" 
+                        class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 ${
+                            isActive 
+                            ? 'bg-gradient-to-r from-dahaleez-gold to-dahaleez-goldLight text-dahaleez-bg shadow-md shadow-dahaleez-gold/20' 
+                            : 'bg-dahaleez-card text-gray-300 border border-white/10 hover:border-dahaleez-purple/50'
+                        }">
+                        ${item.month}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectMonth(monthId) {
+            activeMonthId = monthId;
+            renderMonthsTabs();
+            renderMonthEvents();
+        }
+
+        function renderMonthEvents() {
+            const eventsContainer = document.getElementById('events-container');
+            const monthData = DAHALEEZ_DATA.monthlyPlan.find(m => m.id === activeMonthId);
+
+            if (!monthData || !monthData.events.length) {
+                eventsContainer.innerHTML = `
+                    <div class="bg-dahaleez-card rounded-2xl p-6 text-center text-gray-400 text-sm">
+                        لا توجد فعاليات مضافة لهذا الشهر بعد.
+                    </div>
+                `;
+                return;
+            }
+
+            eventsContainer.innerHTML = monthData.events.map((ev, index) => `
+                <div class="bg-dahaleez-card border border-white/10 rounded-2xl overflow-hidden animate-fade-up" style="animation-delay: ${index * 40}ms">
+                    <!-- رأس البطاقة القابل للضغط -->
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full p-4 text-right flex items-center justify-between gap-3 active:bg-white/5 transition-colors">
+                        <div class="space-y-1">
+                            <span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-dahaleez-purple/25 text-purple-200 border border-dahaleez-purple/30">
+                                ${ev.category}
+                            </span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-snug">${ev.title}</h3>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-dahaleez-surface flex items-center justify-center shrink-0 text-dahaleez-gold transition-transform duration-200 accordion-icon">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </button>
+
+                    <!-- تفاصيل الفعالية المنسدلة -->
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <div class="px-4 pb-4 pt-2 border-t border-white/5 space-y-2.5 text-xs sm:text-sm">
+                                <div class="bg-dahaleez-bg/60 rounded-xl p-3">
+                                    <span class="text-dahaleez-gold font-bold block mb-0.5">الهدف من الفعالية:</span>
+                                    <p class="text-gray-300 leading-relaxed">${ev.goal}</p>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div class="bg-dahaleez-bg/60 rounded-xl p-3">
+                                        <span class="text-purple-300 font-bold block mb-0.5">الفئة المستهدفة:</span>
+                                        <p class="text-gray-300">${ev.target}</p>
+                                    </div>
+                                    <div class="bg-dahaleez-bg/60 rounded-xl p-3">
+                                        <span class="text-purple-300 font-bold block mb-0.5">آلية التنفيذ:</span>
+                                        <p class="text-gray-300">${ev.execution}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.accordion-icon');
+            const isOpen = content.classList.contains('open');
+
+            if (isOpen) {
+                content.classList.remove('open');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // تشغيل التهيئة عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            initAssets();
+            renderAboutSection();
+            toggleMerchView('hoodie', 'front');
+            toggleMerchView('id', 'front');
+            renderMonthsTabs();
+            renderMonthEvents();
+        });
+    </script>
+</body>
+</html>
